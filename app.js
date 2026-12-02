@@ -180,3 +180,73 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+/* Youtube API for lukking av spilleren */
+document.addEventListener("DOMContentLoaded", () => {
+  const modal = document.getElementById("video-modal");
+  const closeBtn = document.getElementById("lukk-video-btn");
+  const iframe = document.getElementById("save-the-date-video");
+  let player;
+
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  const firstScriptTag = document.getElementsByTagName("script")[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+  window.onYouTubeIframeAPIReady = function () {
+    if (iframe.src && iframe.src !== window.location.href) {
+      initPlayer();
+    }
+  };
+
+  function initPlayer() {
+    if (player) return;
+
+    if (window.YT && window.YT.Player) {
+      player = new YT.Player("save-the-date-video", {
+        events: {
+          onStateChange: onPlayerStateChange,
+        },
+      });
+    }
+  }
+
+  function onPlayerStateChange(event) {
+    if (event.data === YT.PlayerState.ENDED) {
+      closeModal();
+    }
+  }
+
+  if (hasVideoHash) {
+    showModal();
+  }
+
+  function showModal() {
+    iframe.src = iframe.getAttribute("data-src");
+
+    modal.classList.remove("hidden");
+    setTimeout(() => modal.classList.add("show"), 10);
+    modal.setAttribute("aria-hidden", "false");
+
+    initPlayer();
+  }
+
+  function closeModal() {
+    modal.classList.remove("show");
+
+    setTimeout(() => {
+      modal.classList.add("hidden");
+      modal.setAttribute("aria-hidden", "true");
+      iframe.src = "";
+      player = null;
+    }, 400);
+  }
+
+  closeBtn.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+});
