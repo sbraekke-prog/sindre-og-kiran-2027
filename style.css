@@ -675,3 +675,46 @@ footer a {
     text-decoration: none;  
     font-size: 0.8em;
 }
+.feil-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px 40px;
+}
+.feil-side {
+    position: relative;
+    z-index: 5;
+    margin: 140px auto 40px; /* Dytter boksen ned under den faste headeren */
+    padding: 2rem;
+    max-width: 600px;
+    text-align: center;
+    background-color: #19216ecc;
+    border-radius: 8px;
+}
+
+.feil-side h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+.feil-side p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: #fff;
+}
+.feil-side button {
+    background-color: #741e5f;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 15px;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+.feil-side button:hover {
+    background-color: #49163f;
+    transform: translateY(-3px);
+}
