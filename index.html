@@ -96,6 +96,23 @@
                     </div>
                 </div>
             </div>
+            <section class="video-banner">
+                <button type="button" id="open-video-btn" class="video-knapp" aria-haspopup="dialog">Se vår Save the date-video</button>
+            </section>
+            <div id="video-modal" class="video-modal hidden" aria-hidden="true">
+                <div class="video-modal-innhold">
+                    <button id="lukk-video-btn" class="lukk-video-knapp" aria-label="Lukk video modal">&times;</button>
+                    <div class="video-container">
+                        <iframe id="save-the-date-video"
+                        data-src="https://www.youtube.com/embed/GhmCFaOQhec?enablejsapi=1"
+                        title="Save the date"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
                 <section class="karusell-seksjon">
                     <div class="karusell-container">
                         <div class="info-boks" id="rsvp">

@@ -140,53 +140,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const modal = document.getElementById("video-modal");
   const iframe = document.getElementById("save-the-date-video");
   const closeBtn = document.getElementById("lukk-video-btn");
+  const openBtn = document.getElementById("open-video-btn");
 
   const hasVideoHash = window.location.hash === "#video";
-  const hasSeenVideo = localStorage.getItem("hasSeenSaveTheDateVideo");
-
-/* if (hasVideoHash && !hasSeenVideo) {
-    showModal();
-  } */
-
-  if (hasVideoHash) {
-    showModal();
-    }
-
-  function showModal() {
-    iframe.src = iframe.getAttribute("data-src");
-    
-    modal.classList.remove("hidden");
-    setTimeout(() => modal.classList.add("show"), 10);
-    modal.setAttribute("aria-hidden", "false");
-
-    //localStorage.setItem("hasSeenSaveTheDateVideo", "true");
-  }
-
-  function closeModal() {
-    modal.classList.remove("show");
-    
-    setTimeout(() => {
-      modal.classList.add("hidden");
-      modal.setAttribute("aria-hidden", "true");
-      iframe.src = "";
-    }, 400);
-  }
-
-  closeBtn.addEventListener("click", closeModal);
-
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      closeModal();
-    }
-  });
-});
-
-/* Youtube API for lukking av spilleren */
-document.addEventListener("DOMContentLoaded", () => {
-  const modal = document.getElementById("video-modal");
-  const closeBtn = document.getElementById("lukk-video-btn");
-  const iframe = document.getElementById("save-the-date-video");
-  let player;
+  let player = null;
 
   const tag = document.createElement("script");
   tag.src = "https://www.youtube.com/iframe_api";
@@ -200,15 +157,13 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   function initPlayer() {
-    if (player) return;
+    if (player || !window.YT || !window.YT.Player) return;
 
-    if (window.YT && window.YT.Player) {
-      player = new YT.Player("save-the-date-video", {
-        events: {
-          onStateChange: onPlayerStateChange,
-        },
-      });
-    }
+    player = new YT.Player("save-the-date-video", {
+      events: {
+        onStateChange: onPlayerStateChange,
+      },
+    });
   }
 
   function onPlayerStateChange(event) {
@@ -217,12 +172,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  if (hasVideoHash) {
-    showModal();
-  }
-
-  function showModal() {
-    iframe.src = iframe.getAttribute("data-src");
+  function showModal(autoplay = false) {
+    const baseSrc = iframe.getAttribute("data-src");
+    iframe.src = autoplay ? `${baseSrc}&autoplay=1` : baseSrc;
 
     modal.classList.remove("hidden");
     setTimeout(() => modal.classList.add("show"), 10);
@@ -240,6 +192,21 @@ document.addEventListener("DOMContentLoaded", () => {
       iframe.src = "";
       player = null;
     }, 400);
+
+    if (window.location.hash === "#video") {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }
+
+  if (hasVideoHash) {
+    showModal(false);
+  }
+
+  if (openBtn) {
+    openBtn.addEventListener("click", () => {
+      history.replaceState(null, "", "#video");
+      showModal(true);
+    });
   }
 
   closeBtn.addEventListener("click", closeModal);
