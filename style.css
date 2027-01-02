@@ -684,7 +684,7 @@ footer a {
 .feil-side {
     position: relative;
     z-index: 5;
-    margin: 140px auto 40px; /* Dytter boksen ned under den faste headeren */
+    margin: 140px auto 40px;
     padding: 2rem;
     max-width: 600px;
     text-align: center;
@@ -783,7 +783,7 @@ footer a {
       margin-top: 20px;
       gap: 20px;
       width: 100%;
-      background-color: #ee0b0bcc;
+      background-color: #19216ecc;
       padding: 60px 80px;
       border-radius: 15px; 
     }

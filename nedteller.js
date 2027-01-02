@@ -23,5 +23,3 @@ function oppdaterNedteller() {
 
 intervall = setInterval(oppdaterNedteller, 1000);
 oppdaterNedteller();
-
-console.log("Nedteller starter, element funnet:", document.getElementById("nedteller"));
