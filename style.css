@@ -3,23 +3,30 @@
     box-sizing: border-box;
 }
 
+html {
+    background-image: linear-gradient(to bottom, rgba(8, 10, 35, 1) 0%, rgba(133, 133, 133, 0) 70%), url("bilder/kiran-sindre_01.jpg");
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
 html, body {
     margin: 0;
     padding: 0;
-    background-color: rgb(8, 10, 35);
 }
 
 body {
     margin: 0;
     padding: 0;
-    background-color: transparent;
+    background: transparent;
     font-family: 'Cormorant Garamond', serif;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     min-height: 100dvh;
 }
-
+/*
 body::before {
     content: "";
     position: fixed;
@@ -35,7 +42,7 @@ body::before {
     z-index: -1;
     pointer-events: none;
 }
-
+*/
 body h3 {
     font-family: 'Cormorant Garamond', serif;
 }
